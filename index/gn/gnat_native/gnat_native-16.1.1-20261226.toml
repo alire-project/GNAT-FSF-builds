@@ -1,6 +1,6 @@
 name = "gnat_native"
-version = "16.1.1-20261219"
-provides = ["gnat=16.1.1-20261219"]
+version = "16.1.1-20261226"
+provides = ["gnat=16.1.1-20261226"]
 description = "The GNAT Ada compiler - Native"
 maintainers = ["Fabien Chouteau <chouteau@adacore.com>", "César Sagaert <sagaert@adacore.com>"]
 maintainers-logins = ["Fabien-Chouteau", "AldanTanneo"]
@@ -33,17 +33,17 @@ LD_RUN_PATH.prepend = "${CRATE_ROOT}/lib"
 
 [origin."case(os)".linux."case(host-arch)".x86-64]
 binary = true
-url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-x86_64-linux-16.1.1-20261219.tar.gz"
-hashes = ["sha256:26439ab21986afda70549a842f04e8ae8b8120619405e441b9e9c6937214113a"]
+url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-x86_64-linux-16.1.1-20261226.tar.gz"
+hashes = ["sha256:46ba67be3ca950162478cdeef176a5c8e34ec83e69ed1f5735952eeae1da06cc"]
 
 
 [origin."case(os)".linux."case(host-arch)".aarch64]
 binary = true
-url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-aarch64-linux-16.1.1-20261219.tar.gz"
-hashes = ["sha256:f9e0a7e8a172cee4984d80437c8f4921aa429a801194d264083a216eb4b79732"]
+url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-aarch64-linux-16.1.1-20261226.tar.gz"
+hashes = ["sha256:fd14444f5043bfdce3878eabff272e47078f2ed1448d975d809bd192beafc6f6"]
 
 
 [origin."case(os)".macos."case(host-arch)".x86-64]
 binary = true
-url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-x86_64-darwin-16.1.1-20261219.tar.gz"
-hashes = ["sha256:a3b5fa9e15959f3fcac1b3de08f8906cb0993b9939102062d81bdf94b5e2e025"]
+url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-16.1.1-snapshot/gnat-x86_64-darwin-16.1.1-20261226.tar.gz"
+hashes = ["sha256:e442a2f36de61470445b7a1cf9346742853df2b5051041cf1c0cdca7428a8eda"]
