@@ -4,6 +4,7 @@ from e3.anod.package import SourceBuilder
 from e3.anod.spec import Anod
 from e3.fs import cp, mv, sync_tree, ls, rm, mkdir
 from e3.os.fs import chmod
+from e3.os.process import Run
 import os
 
 
@@ -222,6 +223,26 @@ class SPARK2014(spec("common")):
                     and not os.path.basename(f).startswith("gnatwhy3")
                     ):
                     rm(f)
+
+        if self.env.host.os.name == "windows":
+            # On Windows, gnat2why is built with the GNAT of msys2 instead of
+            # base_gcc, and looks for its runtime in the directory of that
+            # version: lib/gcc/<target>/<version>/adainclude.
+            p = Run(["gcc", "-print-libgcc-file-name"])
+            gcc_dir = os.path.dirname(os.path.normpath(p.out.strip()))
+            target_dir, version = os.path.split(gcc_dir)
+            for dir in ["adainclude", "adalib"]:
+                sync_tree(
+                    os.path.join(gcc_dir, dir),
+                    os.path.join(
+                        libexec_spark,
+                        "lib",
+                        "gcc",
+                        os.path.basename(target_dir),
+                        version,
+                        dir,
+                    ),
+                )
 
         sync_tree(self.deps["why3"]["INSTALL_DIR"], libexec_spark, delete=False)
         sync_tree(self.deps["alt-ergo"]["INSTALL_DIR"], libexec_spark, delete=False)
